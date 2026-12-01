@@ -1,0 +1,28 @@
+@AbapCatalog.viewEnhancementCategory: [#NONE]
+@AccessControl.authorizationCheck: #NOT_REQUIRED
+@EndUserText.label: 'Procurement Purchase Order Interface View'
+@Metadata.ignorePropagatedAnnotations: true
+@ObjectModel.usageType:{
+    serviceQuality: #X,
+    sizeCategory: #S,
+    dataClass: #MIXED
+}
+define view entity ZI_PROCUREMENT_PO
+  as select from ekko as Header
+    inner join   ekpo as Item on Header.ebeln = Item.ebeln
+{
+  key Header.ebeln   as PurchaseOrder,
+  key Item.ebelp     as PurchaseOrderItem,
+      Header.bukrs   as CompanyCode,
+      Header.lifnr   as Supplier,
+      Header.waers   as Currency,
+      Item.matnr     as Material,
+      Item.werks     as Plant,
+      Item.meins     as OrderUnit,
+      @Semantics.quantity.unitOfMeasure: 'OrderUnit'
+      Item.menge     as OrderQuantity,
+      @Semantics.amount.currencyCode: 'Currency'
+      Item.netpr     as NetPrice,
+      @Semantics.amount.currencyCode: 'Currency'
+      Item.netwr     as NetOrderValue
+}
