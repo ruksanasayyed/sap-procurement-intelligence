@@ -1,173 +1,71 @@
 # SAP Procurement Intelligence & Vendor Performance Analytics
 
-**An SAP ABAP on S/4HANA portfolio project focused on procurement reporting, vendor insights, and enterprise-grade development practices.**
-
-## 🎯 Project Vision
-
-Build a business-oriented procurement reporting solution that transforms SAP purchasing data into meaningful, actionable insights using ABAP and ALV reporting.
-
-The objective is to move beyond isolated coding exercises and develop a solution that reflects how SAP technical consultants approach real business requirements.
-
-## 💼 Business Problem
-
-Procurement teams need clear visibility into purchasing activities, vendor transactions, purchase order values, and outstanding orders. Poor visibility and inefficient reporting can make it harder to identify exceptions and support timely decisions.
-
-## 💡 Proposed Solution
-
-Develop an interactive ALV reporting solution on SAP S/4HANA that enables users to:
-
-- Analyse purchase order information.
-- Filter and sort purchasing data using selection criteria.
-- Review purchasing values and relevant order statuses.
-- Identify outstanding orders and potential exceptions.
-- Access structured, reliable reports for business analysis.
-
-## 🏗️ Engineering Principles
-
-- **Business-driven development:** Every feature addresses a defined business requirement.
-- **Data accuracy:** Use appropriate SAP data sources and validate report results.
-- **Performance optimization:** Write efficient ABAP and minimize unnecessary database access.
-- **Maintainability:** Apply modularization, meaningful naming, and structured error handling.
-- **Modernization:** Progress from ALV reporting to CDS views and RAP as the project evolves.
-- **Quality assurance:** Validate functionality with documented test cases and expected results.
-
-## 🛠️ Technology Stack
-
-- SAP S/4HANA
-- ABAP
-- SAP GUI: SE38 / SE80
-- Classical ALV Reporting (`REUSE_ALV_GRID_DISPLAY`)
-- ABAP Dictionary
-- Open SQL
-- Git and GitHub
-
-*Advanced technologies will be incorporated as implementation progresses and environment capabilities permit.*
-
-## 📈 Expected Outcomes
-
-- A functional, interactive procurement ALV report.
-- Practical experience translating business requirements into ABAP solutions.
-- Improved understanding of SAP data models, reporting, and performance.
-- Documented technical decisions, test cases, and implementation screenshots.
-- A portfolio project demonstrating SAP development skills and engineering discipline.
-
-## 🗺️ Development Roadmap
-
-1. Business requirements and technical design.
-2. Data source analysis and report structure.
-3. Classical ALV report implementation.
-4. Flexible selection screens and procurement data filtering.
-5. ALV presentation enhancement and database-level data validation.
-6. Testing, debugging, and performance improvements.
-7. Final documentation and interview preparation.
-8. Future enhancements: Modern ABAP, CDS Views and RAP.
-
-## 🚧 Project Status
-
-**Current Phase:** Day 6 — Testing, Debugging & Performance Review
-
-### Completed
-
-- [x] Project vision and roadmap
-- [x] Business Requirements Document (BRD)
-- [x] Technical Design Document (TDD)
-- [x] ABAP report with EKKO–EKPO data retrieval
-- [x] INNER JOIN using Open SQL
-- [x] Purchase order selection using `PARAMETERS`
-- [x] Interactive ALV Grid using `REUSE_ALV_GRID_DISPLAY`
-- [x] Custom ALV field catalog
-- [x] Sorting and aggregation tested
-- [x] Flexible purchase order selection using `SELECT-OPTIONS`
-- [x] Multiple purchase order retrieval using SQL `IN`
-- [x] Company code and supplier selection criteria
-- [x] Combined filtering across multiple selection criteria
-- [x] Optional selection criteria validated
-- [x] ALV column widths configured using `OUTPUTLEN`
-- [x] ALV column headings and presentation improved
-- [x] Database validation using SE16N
-- [x] Compared EKPO source values with ALV output
-- [x] Confirmed that zero quantity and net order values originate in the source data
-
-### In Progress
-
-- [ ] Investigate the business context behind zero-valued source records
-- [ ] Explore selection-table concepts (`SIGN`, `OPTION`, `LOW`, `HIGH`)
-- [ ] Further improve ALV usability
-- [ ] Expand report validation with additional test cases
-
-### Upcoming
-
-- [ ] Advanced ALV interactions
-- [ ] Procurement exception analysis
-- [ ] Performance review
-- [ ] Further S/4HANA development concepts
-
-## 📸 Project Screenshots
-
-### Day 1: Basic ABAP Report
-
-Retrieved purchase order data from SAP S/4HANA using an ABAP database query and displayed the results using `WRITE` statements.
-
-![Day 1 - Basic Report Output](screenshots/day-01-report-output.png)
-
-### Day 2: Interactive ALV Grid
-
-Implemented an interactive ALV Grid using `REUSE_ALV_GRID_DISPLAY`, with a custom field catalog and standard ALV toolbar functionality.
-
-![Day 2 - Interactive ALV Grid](screenshots/day-02-alv-grid.png)
-
-### Day 3: Flexible Purchase Order Selection
-
-Enhanced the selection screen using `SELECT-OPTIONS`, allowing users to enter individual purchase orders or specify a range.
-
-![Day 3 - Selection Screen](screenshots/day-03-selection-screen.png)
-
-### Day 3: Multiple Purchase Order Retrieval
-
-Successfully retrieved 20 purchase order items across a selected purchase order range using ABAP SQL with the `IN` operator.
-
-![Day 3 - Multiple PO ALV Output](screenshots/day-03-multiple-po-alv.png)
-
-### Day 4: Multiple Selection Criteria
-
-Enhanced the selection screen with purchase order, company code, and supplier selection criteria to support flexible procurement reporting.
-
-![Day 4 - Selection Screen](screenshots/day-04-selection-screen.png)
-
-### Day 4: Purchase Order Range and Company Code Filtering
-
-Validated combined filtering using a purchase order range and company code.
-
-![Day 4 - PO Range and Company Code](screenshots/day-04-po-range-company-filter.png)
-
-### Day 4: Company Code and Supplier Filtering
-
-Verified that the report retrieves matching purchase order items using company code and supplier selection criteria.
-
-![Day 4 - Company Code and Supplier](screenshots/day-04-company-supplier-filter.png)
-
-### Day 4: Optional Selection Criteria
-
-Tested the report with all selection fields empty and verified that purchase order data across available company codes could be retrieved.
-
-![Day 4 - Empty Selection Output](screenshots/day-04-empty-selection-output.png)
-
-### Day 5: ALV Presentation Enhancement
-
-Improved the ALV report layout by configuring column display widths using the `OUTPUTLEN` property of the `SLIS_FIELDCAT_ALV` field catalog structure. Updated the presentation to make column headings and procurement data easier to read.
-
-![Day 5 - ALV Presentation](screenshots/day-05-alv-presentation.png)
-
-### Day 5: Database-Level Data Validation
-
-Investigated zero values displayed in the purchase order quantity and net order value columns. Used SE16N to inspect the corresponding EKPO records and compared the database values with the ALV output.
-
-Confirmed that the report accurately retrieves the source data, and that the zero values already exist in the database.
-
-![Day 5 - EKPO Data Validation](screenshots/day-05-ekpo-data-validation.png)
+An enterprise-oriented SAP ABAP on S/4HANA portfolio project focused on procurement reporting, vendor spend visibility, and modern S/4HANA data modeling practices.
 
 ---
 
-*This is an independent learning and portfolio project. Features are documented as they are implemented and tested.*
+## 🎯 Project Vision & Business Problem
 
-*The goal is not merely to write ABAP code, but to build a maintainable solution that connects SAP technology with real business needs.*
+Procurement teams require real-time visibility into purchasing documents, supplier transactions, order quantities, and net order values. Relying on raw table lookups (`SE16N`) or fragmented reports makes it difficult to aggregate vendor spend, audit zero-value line items, and support timely purchasing decisions.
+
+This solution demonstrates an end-to-end progression from **Classical ALV Reporting** to **Object-Oriented ALV (`CL_SALV_TABLE`)** and **ABAP Core Data Services (CDS) View Entities** on SAP S/4HANA—reflecting how SAP technical consultants modernize legacy reporting into Clean Core, code-to-data architectures.
+
+---
+
+## 💡 Key Implemented Features
+
+* **Multi-Criteria Selection Screen:** Flexible filtering by Purchasing Document (`EBELN`), Company Code (`BUKRS`), and Supplier (`LIFNR`) using `SELECT-OPTIONS` and modern Open SQL host variables (`@`).
+* **Relational Database Retrieval:** Optimized `INNER JOIN` between Purchasing Document Header (`EKKO`) and Item (`EKPO`) tables, retrieving only required fields rather than `SELECT *`.
+* **Classical ALV Grid (`REUSE_ALV_GRID_DISPLAY`):** Legacy-compatible interactive reporting featuring a custom `SLIS` field catalog, configured column widths (`OUTPUTLEN`), sorting, and dynamic aggregations.
+* **Object-Oriented ALV (`CL_SALV_TABLE`):** Modernized, Fiori-styled ALV implementation using `CL_SALV_TABLE=>FACTORY( )`, standard toolbar functions, optimized column layouts, and automated totals for `Net Price` and `Net Order Value`.
+* **S/4HANA Data Modeling (ABAP CDS View Entity):** Database-level `define view entity` (`ZI_PROCUREMENT_PO`) built in Eclipse ADT, pushing join execution down to SAP HANA with semantic currency (`@Semantics.amount.currencyCode`) and unit of measure (`@Semantics.quantity.unitOfMeasure`) annotations.
+* **Data Integrity & QA Validation:** Cross-verified report outputs against source `EKPO` records via `SE16N`, validating edge cases such as zero-quantity and zero-net-value line items.
+
+---
+
+## 🛠️ Technology Stack
+
+* **Platform:** SAP S/4HANA (ABAP 7.5+)
+* **Development Environments:** Eclipse ABAP Development Tools (ADT), SAP GUI (`SE38`, `SE80`, `SE16N`)
+* **Reporting Frameworks:** Object-Oriented ALV (`CL_SALV_TABLE`), Classical ALV (`REUSE_ALV_GRID_DISPLAY`)
+* **Data Modeling & Querying:** ABAP CDS View Entities, Modern Open SQL, ABAP Dictionary (`EKKO`, `EKPO`)
+* **Version Control:** Git & GitHub
+
+---
+
+## 🏗️ Architecture & Evolution
+
+1. **Phase 1 — Classical Procedural Reporting (`ZMM_PROCUREMENT_ALV`):** Built baseline `EKKO`–`EKPO` `INNER JOIN` with `SELECT-OPTIONS` and `REUSE_ALV_GRID_DISPLAY` using a custom field catalog to support legacy ECC-style reporting requirements.
+2. **Phase 2 — Object-Oriented Refactoring (`ZMM_PROCUREMENT_OO_ALV`):** Refactored presentation logic to `CL_SALV_TABLE` to eliminate manual field catalog boilerplate, enable full Fiori-theme ALV toolbar capabilities, and enforce clean separation of data retrieval and UI rendering.
+3. **Phase 3 — Code-to-Data Modernization (`ZI_PROCUREMENT_PO`):** Modeled the procurement dataset as an ABAP CDS View Entity in Eclipse ADT with camelCase field aliases and semantic annotations, preparing the data model for OData exposure and SAP Fiori consumption.
+
+---
+
+## 📂 Repository Structure
+
+```text
+├── docs/                  # Business Requirements (BRD), Technical Design (TDD), & Test Cases
+├── screenshots/           # Execution outputs for Classical ALV, OO SALV, & CDS Data Preview
+└── src/
+    ├── ZMM_PROCUREMENT_ALV.abap      # Classical ALV report (REUSE_ALV_GRID_DISPLAY)
+    ├── ZMM_PROCUREMENT_OO_ALV.abap   # Modern Object-Oriented ALV report (CL_SALV_TABLE)
+    └── ZI_PROCUREMENT_PO.ddls        # ABAP CDS View Entity (Eclipse ADT)
+```
+
+---
+
+## ✅ Completed Milestones
+
+* [x] Business Requirements Document (BRD) & Technical Design Document (TDD)
+* [x] `EKKO`–`EKPO` `INNER JOIN` with modern Open SQL syntax and `SELECT-OPTIONS`
+* [x] Classical ALV implementation with custom field catalog, sorting, and aggregations
+* [x] Database-level validation via `SE16N` (including zero-value item verification)
+* [x] Object-Oriented ALV (`CL_SALV_TABLE`) refactoring with Fiori styling and automated totals
+* [x] ABAP CDS View Entity (`ZI_PROCUREMENT_PO`) activation and Data Preview in Eclipse ADT
+
+---
+
+## 🚀 Future Roadmap
+
+* **OData Service & Fiori Elements:** Expose `ZI_PROCUREMENT_PO` via SAP Gateway / RAP (`@OData.publish` or Service Binding) to build a Fiori List Report application.
+* **Vendor Performance KPIs:** Extend the CDS model with calculated fields for delivery variance and open order tracking.
